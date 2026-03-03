@@ -15,14 +15,14 @@ LIMITE_COMPRA = float(os.getenv("LIMITE_COMPRA", 5.10))
 LIMITE_VENDA = float(os.getenv("LIMITE_VENDA", 5.40))
 INTERVALO_CHECK = int(os.getenv("INTERVALO_CHECK", 60))
 
-# Credenciais do Telegram (Sem valores padrão por segurança)
+# Credenciais do Telegram 
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
 
 # --- 2. FUNÇÃO DE COMUNICAÇÃO ---
 async def enviar_telegram(mensagem):
     try:
-        # Se o usuário não configurou o Token, apenas logamos no terminal
+        # Se o usuário não configurou o Token, contiua como simulaçao
         if not TELEGRAM_TOKEN or TELEGRAM_TOKEN == "seu_token_aqui":
             print(f"[SIMULAÇÃO]: {mensagem}")
             return
@@ -87,3 +87,4 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
 
         print("\nBot encerrado com sucesso.")
+
