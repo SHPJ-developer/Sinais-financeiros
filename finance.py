@@ -66,13 +66,13 @@ async def monitorar_mercado():
                 # --- GATILHOS DE SINAL ---
                 # Sinais de COMPRA
                 if preco_atual <= LIMITE_COMPRA:
-                    await enviar_telegram(f"🟢 SINAL DE COMPRA: {TICKER} atingiu R$ {preco_atual:.3f}")
+                    await enviar_telegram(f"SINAL DE COMPRA: {TICKER} atingiu R$ {preco_atual:.3f}")
                 elif rsi_atual <= 30:
                     await enviar_telegram(f"SOBREVENDA: RSI em {rsi_atual:.2f}. Oportunidade de Compra!")
 
                 # Sinais de VENDA
                 if preco_atual >= LIMITE_VENDA:
-                    await enviar_telegram(f"🔴 SINAL DE VENDA: {TICKER} atingiu R$ {preco_atual:.3f}")
+                    await enviar_telegram(f"SINAL DE VENDA: {TICKER} atingiu R$ {preco_atual:.3f}")
                 elif rsi_atual >= 70:
                     await enviar_telegram(f"SOBRECOMPRA: RSI em {rsi_atual:.2f}. Oportunidade de Venda!")
 
@@ -85,4 +85,5 @@ if __name__ == "__main__":
     try:
         asyncio.run(monitorar_mercado())
     except KeyboardInterrupt:
+
         print("\nBot encerrado com sucesso.")
